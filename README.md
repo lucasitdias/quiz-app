@@ -268,6 +268,8 @@ SELECT * FROM user;
 }
 ```
 
+<img width="1901" height="1077" alt="image" src="https://github.com/user-attachments/assets/8e2749a7-698f-4af4-86b4-8756809fa59b" />
+
 ---
 
 ## 📌 Observações
@@ -281,17 +283,17 @@ SELECT * FROM user;
 
 ## 🔗 Repositório
 
-[https://github.com/seu-usuario/quiz-app](https://github.com/seu-usuario/quiz-app)
+https://github.com/lucasitdias/quiz-app
 
 ---
 
 ## 👥 Autores
 
-RA: 2502913 — Allan Keiji Kimura
-RA: 2500298 — Evillyn Ghiovana de Oliveira Galvão
-RA: 2502267 — Lucas Luigi Dias Custodio
-RA: 2411833 — Luiz Diego Pavan
-RA: 2502501 — Gustavo Nascimento Teixeira
+- RA: 2502913 — Allan Keiji Kimura
+- RA: 2500298 — Evillyn Ghiovana de Oliveira Galvão
+- RA: 2502267 — Lucas Luigi Dias Custodio
+- RA: 2411833 — Luiz Diego Pavan
+- RA: 2502501 — Gustavo Nascimento Teixeira
 
 ---
 
