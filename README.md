@@ -25,16 +25,54 @@ A aplicação tem o propósito de:
 Antes de iniciar, você precisa ter instalado:
 
 - [Node.js](https://nodejs.org/)
-- [Docker](https://www.docker.com/)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop) (Windows/Linux)
 - [Insomnia](https://insomnia.rest/download)
 - Git (opcional, para clonar o projeto)
+- Visual Studio Code (VS Code)
+
+---
+
+## 🧩 Extensões Recomendadas para VS Code
+
+Para facilitar o desenvolvimento e manutenção do projeto, recomenda-se instalar:
+
+| Extensão                         | Descrição                                                                 |
+|----------------------------------|---------------------------------------------------------------------------|
+| **ESLint**                       | Identifica e corrige problemas de estilo e erros de código                |
+| **Prettier - Code formatter**    | Formata automaticamente o código                                          |
+| **Docker**                       | Gerencia containers e imagens Docker                                     |
+| **DotENV**                       | Destaque de sintaxe para arquivos `.env`                                 |
+| **TypeScript Hero**              | Melhora navegação e organização de imports                               |
+| **GitLens**                      | Potencializa o Git com histórico e insights                              |
+| **REST Client** ou **Thunder Client** | Testa APIs diretamente no VS Code                                 |
+| **Path Intellisense**            | Autocompleta caminhos de arquivos                                        |
+| **npm Intellisense**             | Autocompleta nomes de pacotes do `package.json`                          |
+
+---
+
+## 🧪 Tecnologias Utilizadas
+
+Este projeto foi desenvolvido com foco em escalabilidade, organização e boas práticas modernas de desenvolvimento backend. Abaixo estão as tecnologias utilizadas, suas versões reais e os motivos para escolhê-las:
+
+| Tecnologia             | Versão instalada     | Justificativa de uso                                                                 |
+|------------------------|----------------------|--------------------------------------------------------------------------------------|
+| **Node.js**            | `v20.19.5`           | Plataforma leve e eficiente para aplicações escaláveis com I/O intensivo            |
+| **npm**                | `10.8.2`             | Gerenciador de pacotes para dependências e scripts                                  |
+| **TypeScript**         | `5.9.3`              | Tipagem estática, melhor organização e segurança no código                          |
+| **Express**            | `5.1.0`              | Framework minimalista e flexível para criação de APIs REST                          |
+| **TypeORM**            | `0.3.27`             | ORM robusto com suporte a decorators e integração nativa com TypeScript             |
+| **PostgreSQL**         | `18.0`               | Banco de dados relacional confiável e seguro (via Docker)                           |
+| **Docker**             | `28.5.1`             | Containerização do banco de dados para facilitar setup e portabilidade              |
+| **dotenv**             | `17.2.3`             | Gerenciamento seguro de variáveis de ambiente                                       |
+| **pg**                 | `8.16.3`             | Driver oficial para conexão com PostgreSQL                                          |
+| **reflect-metadata**   | `0.2.2`              | Necessário para funcionamento de decorators com TypeORM                             |
+| **ts-node-dev**        | `2.0.0`              | Execução automática de código TypeScript com hot reload durante desenvolvimento     |
+| **@types/node**        | `24.9.2`             | Tipagens para recursos nativos do Node.js                                           |
+| **@types/express**     | `5.0.5`              | Tipagens para o Express, garantindo compatibilidade com TypeScript                  |
 
 ---
 
 ## 📂 Estrutura do Projeto
-
-Ao clonar ou descompactar o projeto, você encontrará algo semelhante a:
 
 ```
 QUIZ-APP/
@@ -51,19 +89,22 @@ QUIZ-APP/
 │   ├── routes/
 │   │   └── index.ts
 │   ├── services/
-│   │   └── QuizService.ts
+│   │   ├── QuizService.ts
+│   │   └── index.ts
+│   └── index.ts
 ├── .env
+├── .gitignore
 ├── docker-compose.yml
+├── package-lock.json
 ├── package.json
 ├── tsconfig.json
 ├── README.md
+
 ```
 
 ---
 
 ## 📥 Instalação das Dependências
-
-Navegue até a pasta do projeto e execute:
 
 ```bash
 npm install
@@ -72,8 +113,6 @@ npm install
 ---
 
 ## ⚙️ Configuração do TypeScript
-
-Certifique-se de que o arquivo `tsconfig.json` contenha:
 
 ```json
 {
@@ -108,20 +147,6 @@ sudo systemctl enable docker
 1. Baixe e instale o [Docker Desktop](https://www.docker.com/products/docker-desktop)
 2. Reinicie o sistema se necessário
 3. Verifique com `docker --version`
-
-### Subir o banco PostgreSQL
-
-Você pode usar o comando abaixo ou o arquivo `docker-compose.yml`:
-
-```bash
-docker run -d \
-  --name quiz-db \
-  -e POSTGRES_USER=quizuser \
-  -e POSTGRES_PASSWORD=123@Mudar \
-  -e POSTGRES_DB=quizdb \
-  -p 5432:5432 \
-  postgres:latest
-```
 
 ---
 
@@ -197,7 +222,7 @@ volumes:
 1. Clone o repositório:
 
 ```bash
-git clone https://github.com/seu-usuario/quiz-app.git
+git clone https://github.com/lucasitdias/quiz-app.git
 cd quiz-app
 ```
 
@@ -212,8 +237,6 @@ npx ts-node-dev src/index.ts
 ---
 
 ## 🧾 Verificando os Dados no Banco
-
-Acesse o contêiner PostgreSQL:
 
 ```bash
 docker exec -it quiz-db psql -U quizuser -d quizdb
@@ -296,4 +319,3 @@ https://github.com/lucasitdias/quiz-app
 - RA: 2502501 — Gustavo Nascimento Teixeira
 
 ---
-
